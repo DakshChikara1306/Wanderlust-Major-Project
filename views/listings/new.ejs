@@ -1,0 +1,136 @@
+<% layout("/listings/layouts/boilerplate") -%>
+
+<!-- ============================================================
+     NEW LISTING PAGE
+     Purpose: Allows users to create a new listing with details.
+============================================================ -->
+
+<!-- ================== PAGE LAYOUT ==================
+     - Centers the form using Bootstrap grid system
+     - 'col-8 offset-2' creates a centered 8-column-wide form
+===================================================== -->
+<div class="row">
+  <div class="col-8 offset-2">
+
+    <!-- ================== PAGE HEADING ==================
+         - Clear and visually centered page title
+    ======================================================= -->
+    <h3 class="my-4 text-center">Create a New Listing</h3>
+
+    <!-- ================== NEW LISTING FORM ==================
+         METHOD: POST (submits data to backend)
+         ACTION: /listings → handled by the create route
+         ATTRIBUTES:
+           - novalidate: disables default HTML validation
+           - needs-validation: enables Bootstrap validation styling
+           - enctype="multipart/form-data": required for image upload
+    ========================================================== -->
+    <form 
+      method="POST" 
+      action="/listings" 
+      novalidate 
+      class="needs-validation" 
+      enctype="multipart/form-data"
+    >
+
+      <!-- ================== TITLE INPUT ==================
+           - Short descriptive title for the listing
+           - Required field with basic placeholder and feedback
+      ====================================================== -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input 
+          name="listing[title]" 
+          placeholder="Add a catchy title" 
+          type="text" 
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Title looks good</div>
+      </div>
+
+      <!-- ================== DESCRIPTION INPUT ==================
+           - Longer text input describing the property
+           - Uses textarea for multiline entry
+      ============================================================ -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          class="form-control" 
+          required
+        ></textarea>
+      </div>
+
+      <!-- ================== IMAGE UPLOAD INPUT ==================
+           - Allows user to upload a new image file
+           - 'multipart/form-data' in form is necessary for this
+      ============================================================= -->
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Listing Image</label>
+        <input
+          name="listing[image]"
+          type="file"
+          class="form-control" 
+          required
+        />
+      </div>
+
+      <!-- ================== PRICE & COUNTRY ROW ==================
+           - Two inputs (price + country) displayed in a single row
+           - Keeps layout compact and visually aligned
+      ============================================================= -->
+      <div class="row">
+
+        <!-- ----- PRICE INPUT ----- -->
+        <div class="mb-3 col-4">
+          <label for="price" class="form-label">Price</label>
+          <input 
+            name="listing[price]" 
+            placeholder="₹1200" 
+            type="number"
+            class="form-control" 
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid price</div>
+        </div>
+
+        <!-- ----- COUNTRY INPUT ----- -->
+        <div class="mb-3 col-8">
+          <label for="country" class="form-label">Country</label>
+          <input 
+            name="listing[country]" 
+            placeholder="India" 
+            class="form-control" 
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid country</div>
+        </div>
+
+      </div> <!-- End of row -->
+
+      <!-- ================== LOCATION INPUT ==================
+           - City or specific area name
+           - Useful for map/geolocation features
+      ========================================================= -->
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          name="listing[location]"
+          placeholder="Jaipur, Rajasthan"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a valid location</div>
+      </div>
+
+      <!-- ================== SUBMIT BUTTON ==================
+           - Triggers form submission to create a new listing
+           - Styled using Bootstrap + custom class 'add-btn'
+      ========================================================= -->
+      <button class="btn btn-dark add-btn mt-3">Add</button>
+
+    </form> <!-- End of form -->
+
+  </div> <!-- End of column -->
+</div> <!-- End of row -->

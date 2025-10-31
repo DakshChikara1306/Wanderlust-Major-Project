@@ -1,0 +1,101 @@
+<% layout("/listings/layouts/boilerplate") -%>
+
+<!-- ================== Signup Form Container ================== -->
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <!-- Card for signup form -->
+      <div class="card shadow-lg rounded-3">
+        <div class="card-body p-4">
+
+          <!-- Heading -->
+          <h3 class="card-title mb-4 text-center">Create an Account</h3>
+
+          <!-- Include flash messages if needed -->
+          <%- include("../includes/flash") %>
+
+          <!-- ================== Signup Form ================== -->
+          <form action="/signup" method="POST" class="needs-validation" novalidate>
+
+            <!-- Username Input -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                name="username" 
+                required
+              >
+              <div class="valid-feedback">Username looks good ✅</div>
+              <div class="invalid-feedback">Please enter a username ❌</div>
+            </div>
+
+            <!-- Email Input -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email" 
+                required
+              >
+              <div class="valid-feedback">Valid email ✅</div>
+              <div class="invalid-feedback">Please enter a valid email ❌</div>
+            </div>
+
+            <!-- Password Input -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                name="password" 
+                minlength="6"
+                required
+              >
+              <div class="valid-feedback">Strong password ✅</div>
+              <div class="invalid-feedback">Password must be at least 6 characters ❌</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100">
+              Sign Up
+            </button>
+
+          </form>
+
+          <!-- Redirect to login -->
+          <p class="mt-3 text-center">
+            Already have an account? <a href="/login">Login here</a>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================== Optional Bootstrap Validation Script ================== -->
+<!--
+<script>
+  // Bootstrap client-side validation
+  (function () {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
+-->

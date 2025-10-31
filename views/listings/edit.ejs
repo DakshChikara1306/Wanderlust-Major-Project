@@ -1,0 +1,150 @@
+<% layout("/listings/layouts/boilerplate") -%>
+
+<!-- ============================================================
+     EDIT LISTING PAGE
+     Purpose: Allows users to modify existing listing details.
+============================================================ -->
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+
+    <!-- ================== PAGE HEADING ================== -->
+    <h3>Edit your Listing</h3>
+
+    <!-- ================== EDIT LISTING FORM ==================
+         METHOD: POST (overridden to PUT using method-override)
+         ACTION: Sends updated data to specific listing by ID
+         ATTRIBUTES:
+           - novalidate: disables browser’s default validation
+           - enctype="multipart/form-data": allows file uploads
+           - class="needs-validation": for Bootstrap validation
+    =========================================================== -->
+    <form 
+      method="POST" 
+      action="/listings/<%= listing._id %>?_method=PUT" 
+      novalidate 
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+
+      <!-- ================== TITLE FIELD ==================
+           - Displays current title as default value
+           - Required field with Bootstrap validation
+      ==================================================== -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input 
+          name="listing[title]" 
+          value="<%= listing.title %>" 
+          type="text" 
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a title</div>
+        <div class="valid-feedback">Title looks good</div>
+      </div>
+
+      <!-- ================== DESCRIPTION FIELD ==================
+           - Displays current description as default value
+           - Uses textarea for multiline input
+           - Required with Bootstrap feedback messages
+      =========================================================== -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea 
+          name="listing[description]" 
+          class="form-control" 
+          required
+        ><%= listing.description %></textarea>
+        <div class="invalid-feedback">Please enter a description</div>
+        <div class="valid-feedback">Description looks good</div>
+      </div>
+
+      <!-- ================== EXISTING IMAGE DISPLAY ==================
+           - Shows the currently saved image before updating
+           - Helps user know which image is currently linked
+      =============================================================== -->
+      <div class="mb-3">
+        <p>Original Listing Image:</p>
+        <img src="<%= originalImageUrl %>" alt="Original Listing Image" class="img-fluid rounded">
+      </div>
+
+      <!-- ================== IMAGE UPLOAD FIELD ==================
+           - Allows uploading a new image file
+           - Optional: user may skip to keep the original image
+      ============================================================ -->
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input 
+          name="listing[image]" 
+          type="file" 
+          class="form-control"
+        />
+      </div>
+
+      <!-- ================== PRICE & COUNTRY FIELDS ==================
+           - Arranged in a row for better alignment
+           - Each has validation and feedback messages
+      =============================================================== -->
+      <div class="row">
+
+        <!-- ----- PRICE FIELD ----- -->
+        <div class="mb-3 col-4">
+          <label for="price" class="form-label">Price</label>
+          <input 
+            name="listing[price]" 
+            value="<%= listing.price %>" 
+            type="number" 
+            class="form-control" 
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid price</div>
+          <div class="valid-feedback">Price looks good</div>
+        </div>
+
+        <!-- ----- COUNTRY FIELD ----- -->
+        <div class="mb-3 col-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            name="listing[country]"
+            value="<%= listing.country %>"
+            type="text"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid country</div>
+          <div class="valid-feedback">Country looks good</div>
+        </div>
+
+      </div>
+
+      <!-- ================== LOCATION FIELD ==================
+           - Specifies the exact place or city for the listing
+           - Required input for geolocation or display
+      ======================================================== -->
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          name="listing[location]"
+          value="<%= listing.location %>"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a location</div>
+        <div class="valid-feedback">Location looks good</div>
+      </div>
+
+      <!-- ================== SUBMIT BUTTON ==================
+           - Triggers PUT request to update listing details
+      ======================================================== -->
+      <button class="btn btn-dark edit-btn mt-3">Edit</button>
+
+    </form>
+  </div>
+</div>
+
+<!-- ================== SCRIPTS ==================
+     - Custom JavaScript file for validation and interactivity
+================================================== -->
+<script src="/js/script.js"></script>
